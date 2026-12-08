@@ -4,9 +4,12 @@ let genAI = null;
 let model = null;
 
 // gemini-1.5-flash, the name this file used to hard-code, has been shut down.
-// gemini-3.8-flash is the current stable flash model in the Gemini API docs
-// (ai.google.dev/gemini-api/docs/models, checked 2026-12-08), and the name can be
-// overridden with VITE_GEMINI_MODEL without touching the code.
+// gemini-3.8-flash is the default here. The Gemini API docs
+// (ai.google.dev/gemini-api/docs/models, checked 2026-12-08) list 3.8 Flash as a
+// previous-generation Flash model and carry a Gemini 4 generation above it
+// (gemini-4-carbon, gemini-4-neon, gemini-4-hydrogen). Moving to one of those
+// changes cost and answer quality, so it is a choice to make on purpose, and
+// VITE_GEMINI_MODEL takes any name the docs list without touching the code.
 export const MODEL_NAME = import.meta.env.VITE_GEMINI_MODEL || 'gemini-3.8-flash';
 
 export const initGemini = (apiKey) => {

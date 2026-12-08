@@ -87,7 +87,7 @@ Docker:
 ```bash
 docker build -t sign-translator .
 docker run --rm -p 8080:8080 sign-translator
-curl -s http://localhost:8080/healthz     # {"status":"ok","version":"1.1.0",...}
+curl -s http://localhost:8080/healthz     # {"status":"ok","version":"1.1.1",...}
 ```
 
 The image builds and tests in one stage, then ships `dist/`, `server.mjs` and
@@ -140,6 +140,15 @@ docs/screenshots/            the screenshot above
 It was taken from the production build with no camera attached, so the camera panel is empty and the status reads "awaiting gesture". The rest of the interface, the layout and the controls are exactly what you get when you run it.
 
 ## Changelog
+
+### 1.1.1
+
+- The comment in `src/utils/llm.js` said `gemini-3.8-flash` was the current
+  stable flash model. The Gemini API docs, checked today, list a Gemini 4
+  generation above it (`gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`)
+  and call 3.8 Flash previous-generation. The default is unchanged, because
+  choosing a Gemini 4 model changes cost and answer quality and that is a
+  decision to take on purpose. `VITE_GEMINI_MODEL` takes any name the docs list.
 
 ### 1.1.0
 
