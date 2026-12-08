@@ -2,7 +2,11 @@
   "name": "sign-language-app",
   "private": true,
   "version": "0.0.0",
+<<<<<<< Updated upstream
   "author": "Youssef Hassan",
+=======
+  "author": "Youssef Hassan (https://github.com/youssef50505)",
+>>>>>>> Stashed changes
   "license": "MIT",
   "type": "module",
   "main": "electron/main.cjs",
