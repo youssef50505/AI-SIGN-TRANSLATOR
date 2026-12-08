@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { addExample, getClassExampleCounts, clearModel, LOCAL_STORAGE_KEY } from '../utils/tfjsModel';
 import { Play, Square, Trash2, Download, Upload } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -6,31 +6,19 @@ import { motion } from 'framer-motion';
 const AITrainingStudio = ({ currentFeatures, t }) => {
   const [labelName, setLabelName] = useState('');
   const [isRecording, setIsRecording] = useState(false);
-  const [recordedClasses, setRecordedClasses] = useState({});
+  const [recordedClasses, setRecordedClasses] = useState(() => getClassExampleCounts());
   const [recordingProgress, setRecordingProgress] = useState(0);
   const targetSamples = 30;
-  const intervalRef = useRef(null);
 
-  useEffect(() => {
-    updateClassCounts();
-  }, []);
-
-  useEffect(() => {
-    if (isRecording) {
-      intervalRef.current = setInterval(() => {
-        setRecordingProgress(prev => prev);
-      }, 500);
-    } else {
-      setRecordingProgress(0);
-    }
-    return () => clearInterval(intervalRef.current);
-  }, [isRecording]);
-
+  // The camera hands over a new frame; while recording, that frame becomes a
+  // training example. This is a subscription to an outside stream, so the state
+  // update belongs here rather than in an event handler.
   useEffect(() => {
     if (isRecording && currentFeatures && labelName.trim()) {
       const isHandDetected = currentFeatures.some(val => val !== 0);
       if (isHandDetected) {
         addExample(currentFeatures, labelName.trim());
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setRecordingProgress(prev => Math.min(prev + 1, targetSamples));
       }
     }
@@ -64,7 +52,7 @@ const AITrainingStudio = ({ currentFeatures, t }) => {
         JSON.parse(json); // validate
         localStorage.setItem(LOCAL_STORAGE_KEY, json);
         window.location.reload();
-      } catch (err) {
+      } catch {
         alert("Invalid model file.");
       }
     };

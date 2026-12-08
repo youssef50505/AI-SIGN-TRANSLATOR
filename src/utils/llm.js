@@ -3,11 +3,17 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 let genAI = null;
 let model = null;
 
+// gemini-1.5-flash, the name this file used to hard-code, has been shut down.
+// gemini-3.8-flash is the current stable flash model in the Gemini API docs
+// (ai.google.dev/gemini-api/docs/models, checked 2026-12-08), and the name can be
+// overridden with VITE_GEMINI_MODEL without touching the code.
+export const MODEL_NAME = import.meta.env.VITE_GEMINI_MODEL || 'gemini-3.8-flash';
+
 export const initGemini = (apiKey) => {
   if (!apiKey) return false;
   try {
     genAI = new GoogleGenerativeAI(apiKey);
-    model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    model = genAI.getGenerativeModel({ model: MODEL_NAME });
     localStorage.setItem('geminiApiKey', apiKey);
     return true;
   } catch (error) {

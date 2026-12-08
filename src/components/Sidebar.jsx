@@ -47,7 +47,7 @@ const Sidebar = ({ history, stats, controls, t }) => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <span style={{ fontSize: '16px' }}>{item.type === 'two_hands' ? '🤲' : '🖐'}</span>
+                  <span style={{ fontSize: '13px', fontWeight: 600 }}>{item.type === 'two_hands' ? t.twoHands : t.oneHand}</span>
                   <span style={{ fontWeight: 600, fontSize: '14px' }}>{item.word}</span>
                   <span className="time">{item.time}</span>
                 </motion.div>

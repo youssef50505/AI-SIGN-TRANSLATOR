@@ -1,6 +1,6 @@
 export const UI_TRANSLATIONS = {
   en: {
-    title: "◈ AI SIGN TRANSLATOR ◈",
+    title: "AI SIGN TRANSLATOR",
     tabLive: "Live Translator",
     tabStudio: "AI Training Studio",
     apiSettings: "API Settings",
@@ -10,6 +10,8 @@ export const UI_TRANSLATIONS = {
     totalSigns: "Total signs",
     sessionTime: "Session time",
     handsMode: "Hands mode",
+    oneHand: "One hand",
+    twoHands: "Two hands",
     fps: "FPS",
     historyTitle: "TRANSLATION HISTORY",
     noHistory: "No signs detected yet.",
@@ -19,6 +21,9 @@ export const UI_TRANSLATIONS = {
     detectedSign: "DETECTED SIGN",
     awaiting: "— awaiting gesture —",
     confidence: "Confidence",
+    confidenceHigh: "High",
+    confidenceMedium: "Medium",
+    confidenceLow: "Low",
     aiContext: "AI Context Translation",
     buildingSentence: "Building sentence...",
     studioTitle: "AI TRAINING STUDIO",
@@ -32,11 +37,11 @@ export const UI_TRANSLATIONS = {
     settingsTitle: "AI Settings (Gemini)",
     settingsDesc: "Enter your Google Gemini API Key to enable Advanced Context Translation. This will turn individual signs into natural, grammatically correct sentences!",
     saveApiKey: "SAVE API KEY",
-    connectedSuccess: "✅ Connected successfully!",
-    invalidKey: "❌ Invalid key format."
+    connectedSuccess: "Connected successfully.",
+    invalidKey: "Invalid key format."
   },
   ar: {
-    title: "◈ مترجم الإشارة الذكي ◈",
+    title: "مترجم الإشارة الذكي",
     tabLive: "المترجم الحي",
     tabStudio: "استوديو التدريب",
     apiSettings: "إعدادات الذكاء",
@@ -45,6 +50,8 @@ export const UI_TRANSLATIONS = {
     sidebarTitle: "حالة النظام",
     totalSigns: "إجمالي الإشارات",
     sessionTime: "وقت الجلسة",
+    oneHand: "يد واحدة",
+    twoHands: "يدان",
     handsMode: "نمط اليدين",
     fps: "الإطارات/ث",
     historyTitle: "سجل الترجمة",
@@ -55,6 +62,9 @@ export const UI_TRANSLATIONS = {
     detectedSign: "الإشارة المكتشفة",
     awaiting: "— بانتظار إشارة —",
     confidence: "نسبة الثقة",
+    confidenceHigh: "عالية",
+    confidenceMedium: "متوسطة",
+    confidenceLow: "منخفضة",
     aiContext: "ترجمة السياق (ذكاء اصطناعي)",
     buildingSentence: "جاري صياغة الجملة...",
     studioTitle: "استوديو تدريب الذكاء الاصطناعي",
@@ -68,7 +78,7 @@ export const UI_TRANSLATIONS = {
     settingsTitle: "إعدادات الذكاء (Gemini API)",
     settingsDesc: "أدخل مفتاح Gemini API الخاص بك لتفعيل ترجمة السياق المتقدمة. ستقوم هذه الميزة بتحويل الإشارات المنفصلة إلى جمل طبيعية وقواعدية صحيحة!",
     saveApiKey: "حفظ المفتاح",
-    connectedSuccess: "✅ تم الاتصال بنجاح!",
-    invalidKey: "❌ صيغة المفتاح غير صحيحة."
+    connectedSuccess: "تم الاتصال بنجاح.",
+    invalidKey: "صيغة المفتاح غير صحيحة."
   }
 };

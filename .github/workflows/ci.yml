@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: build and test (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --fund=false
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: The built app loads nothing from another origin
+        run: node scripts/gates.mjs dist
+
+  docker:
+    name: docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t site:ci .
+      - name: Run it and wait for the health check
+        run: |
+          docker run -d --name site -p 8080:8080 site:ci
+          for i in $(seq 1 60); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' site 2>/dev/null || echo missing)
+            echo "health: $status"
+            [ "$status" = healthy ] && exit 0
+            [ "$status" = unhealthy ] && exit 1
+            sleep 2
+          done
+          echo "the container never reported healthy"
+          exit 1
+      - if: always()
+        run: docker logs site || true

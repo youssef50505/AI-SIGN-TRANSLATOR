@@ -4,6 +4,7 @@
 
 **Point a webcam at your hand and the browser reads the sign. It tracks both hands, matches them against a built-in dictionary, learns new signs you record yourself, and turns the result into a sentence.**
 
+[![CI](https://github.com/youssef50505/AI-SIGN-TRANSLATOR/actions/workflows/ci.yml/badge.svg)](https://github.com/youssef50505/AI-SIGN-TRANSLATOR/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![React](https://img.shields.io/badge/React-19-61dafb)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-hand%20landmarks-0097a7)
@@ -63,6 +64,53 @@ npm run electron:dev     # the app in an Electron window
 npm run electron:build   # Windows executable in dist_electron/
 ```
 
+## Production build and deploy
+
+The build is a plain Vite build, and `npm run build` refuses to finish if the
+result would load anything from another origin, ship a pictograph, or miss the
+wasm runtime and the hand model the app needs.
+
+```bash
+npm ci                     # exact versions from package-lock.json
+npm run build              # writes dist/ and runs the publish gates
+npm start                  # http://localhost:8080, with /healthz
+```
+
+`npm run build` first runs `scripts/prepare-mediapipe.mjs`. It copies MediaPipe's
+wasm runtime out of `node_modules` (so it always matches the installed
+`@mediapipe/tasks-vision`) and downloads the hand model once, checking it
+against a pinned sha256. Both land in `public/mediapipe/`, which is git-ignored
+and ends up in `dist/`, so the running app loads them from its own origin.
+
+Docker:
+
+```bash
+docker build -t sign-translator .
+docker run --rm -p 8080:8080 sign-translator
+curl -s http://localhost:8080/healthz     # {"status":"ok","version":"1.1.0",...}
+```
+
+The image builds and tests in one stage, then ships `dist/`, `server.mjs` and
+`package.json` only, running as the unprivileged `node` user with a
+`HEALTHCHECK` on `/healthz`.
+
+| Variable | Used by | Default |
+| --- | --- | --- |
+| `VITE_GEMINI_API_KEY` | the sentence step, at build time | empty; the key can also be typed into Settings |
+| `VITE_GEMINI_MODEL` | the sentence step, at build time | `gemini-3.8-flash` |
+| `PORT` | `server.mjs` | `8080` |
+| `HOST` | `server.mjs` | `0.0.0.0` |
+
+Checks:
+
+```bash
+npm run lint               # eslint, no warnings
+npm test                   # 23 tests: sign logic, translations, publish gates, the server
+```
+
+CI runs on every push and pull request on Node 20 and 22, then builds the Docker
+image and waits for its health check.
+
 ## How to use it
 
 - **Translator**: sign in front of the camera; detected signs are added to the history, and the sentence is built from them.
@@ -90,6 +138,26 @@ docs/screenshots/            the screenshot above
 ## About the screenshot
 
 It was taken from the production build with no camera attached, so the camera panel is empty and the status reads "awaiting gesture". The rest of the interface, the layout and the controls are exactly what you get when you run it.
+
+## Changelog
+
+### 1.1.0
+
+- `package.json` was committed with merge-conflict markers in it, so `npm install`
+  could not run at all. Fixed.
+- The Gemini model name was `gemini-1.5-flash`, which has been shut down. The
+  default is now `gemini-3.8-flash`, and `VITE_GEMINI_MODEL` overrides it.
+- MediaPipe's wasm came from a CDN pinned to 0.10.3 while the installed package
+  was 0.10.35, and the hand model came from Google Storage on every load. Both
+  now ship with the app, from the installed package and a sha256-pinned download.
+- Inter and Cairo came from `fonts.googleapis.com`. They are now served from
+  `src/assets/fonts/`.
+- The hand, finger, sun, moon, check and confidence glyphs are words now.
+- Added `server.mjs` with `/healthz` and a content security policy, a Dockerfile,
+  a production build with publish gates, 23 tests, ESLint clean, and CI.
+- Fixed the lint findings that were real: an unused sentence buffer, `Date.now()`
+  called during render, a training interval that did nothing, and a camera effect
+  that referenced a function before it existed.
 
 ## Author
 

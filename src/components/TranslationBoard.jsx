@@ -2,9 +2,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const TranslationBoard = ({ word, confidence, t }) => {
   let confColor = 'var(--success)';
-  let confLabel = '●';
-  if (confidence < 70) { confColor = 'var(--warning)'; confLabel = '◐'; }
-  if (confidence < 50) { confColor = 'var(--danger)'; confLabel = '○'; }
+  let confLabel = t.confidenceHigh;
+  if (confidence < 70) { confColor = 'var(--warning)'; confLabel = t.confidenceMedium; }
+  if (confidence < 50) { confColor = 'var(--danger)'; confLabel = t.confidenceLow; }
 
   return (
     <div className="translation-board glass-panel">

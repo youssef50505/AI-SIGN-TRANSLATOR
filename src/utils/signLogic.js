@@ -66,7 +66,6 @@ export const getFingerStates = (landmarks) => {
     const pip = landmarks[pips[i]];
     if (i === 0) {
       // Thumb: use distance from wrist — if tip is farther from palm center, it's extended
-      const wrist = landmarks[0];
       const middleMcp = landmarks[9]; // middle finger base as palm center reference
       const tipDist = Math.hypot(tip.x - middleMcp.x, tip.y - middleMcp.y);
       const pipDist = Math.hypot(pip.x - middleMcp.x, pip.y - middleMcp.y);

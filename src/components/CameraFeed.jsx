@@ -1,11 +1,16 @@
-import { useRef, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision';
+
+// Vite's base is './' so the same build runs from a server and from Electron's file://.
+const mediapipeAsset = (path) => `${import.meta.env.BASE_URL}mediapipe/${path}`;
 
 const CameraFeed = ({ onLandmarks, onFpsUpdate, onHandsUpdate }) => {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [isModelLoaded, setIsModelLoaded] = useState(false);
   const handLandmarkerRef = useRef(null);
+  // predictWebcam schedules itself, so it reaches itself through a ref.
+  const predictRef = useRef(null);
   const requestRef = useRef();
   const lastVideoTimeRef = useRef(-1);
   const framesRef = useRef(0);
@@ -18,12 +23,14 @@ const CameraFeed = ({ onLandmarks, onFpsUpdate, onHandsUpdate }) => {
   useEffect(() => {
     const initializeMediaPipe = async () => {
       try {
-        const vision = await FilesetResolver.forVisionTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm"
-        );
+        // The wasm runtime and the hand model ship with the app, in public/mediapipe/.
+        // They come from the installed @mediapipe/tasks-vision package and the
+        // official model release, so detection runs offline and the wasm can never
+        // drift out of step with the JS package the way a pinned CDN URL did.
+        const vision = await FilesetResolver.forVisionTasks(mediapipeAsset('wasm'));
         const handLandmarker = await HandLandmarker.createFromOptions(vision, {
           baseOptions: {
-            modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+            modelAssetPath: mediapipeAsset('hand_landmarker.task'),
             delegate: "GPU"
           },
           runningMode: "VIDEO",
@@ -63,7 +70,7 @@ const CameraFeed = ({ onLandmarks, onFpsUpdate, onHandsUpdate }) => {
           videoRef.current.srcObject = stream;
           videoRef.current.onloadedmetadata = () => {
             videoRef.current.play();
-            requestRef.current = requestAnimationFrame(predictWebcam);
+            requestRef.current = requestAnimationFrame(() => predictRef.current?.());
           };
         }
       } catch (err) {
@@ -76,13 +83,14 @@ const CameraFeed = ({ onLandmarks, onFpsUpdate, onHandsUpdate }) => {
     }
     
     return () => {
+      if (requestRef.current) cancelAnimationFrame(requestRef.current);
       if (stream) {
         stream.getTracks().forEach(track => track.stop());
       }
     };
   }, [isModelLoaded]);
 
-  const drawLandmarks = (canvasCtx, landmarks, handednesses) => {
+  const drawLandmarks = useCallback((canvasCtx, landmarks, handednesses) => {
     for (let i = 0; i < landmarks.length; i++) {
       const pts = landmarks[i];
       // Front camera is mirrored: MediaPipe "Right" = user's Left, so we invert for display
@@ -143,9 +151,9 @@ const CameraFeed = ({ onLandmarks, onFpsUpdate, onHandsUpdate }) => {
       }
       canvasCtx.shadowBlur = 0;
     }
-  };
+  }, []);
 
-  const predictWebcam = () => {
+  const predictWebcam = useCallback(() => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     const handLandmarker = handLandmarkerRef.current;
@@ -204,8 +212,12 @@ const CameraFeed = ({ onLandmarks, onFpsUpdate, onHandsUpdate }) => {
     }
 
     canvasCtx.restore();
-    requestRef.current = requestAnimationFrame(predictWebcam);
-  };
+    requestRef.current = requestAnimationFrame(() => predictRef.current?.());
+  }, [drawLandmarks, onFpsUpdate, onHandsUpdate, onLandmarks]);
+
+  useEffect(() => {
+    predictRef.current = predictWebcam;
+  }, [predictWebcam]);
 
   return (
     <>

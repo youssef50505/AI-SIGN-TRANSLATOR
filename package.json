@@ -1,20 +1,19 @@
 {
   "name": "sign-language-app",
   "private": true,
-  "version": "0.0.0",
-<<<<<<< Updated upstream
+  "version": "1.1.0",
   "author": "Youssef Hassan",
-=======
-  "author": "Youssef Hassan (https://github.com/youssef50505)",
->>>>>>> Stashed changes
   "license": "MIT",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
+    "prebuild": "node scripts/prepare-mediapipe.mjs",
+    "build": "vite build && node scripts/gates.mjs",
+    "start": "node server.mjs",
     "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "node --test test/*.test.mjs",
     "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
     "electron:build": "npm run build && electron-builder"
   },
@@ -58,5 +57,6 @@
     "win": {
       "target": "portable"
     }
-  }
+  },
+  "description": "A sign language translator that runs in the browser: MediaPipe hand tracking, a 42-sign dictionary, a trainable KNN engine and Gemini sentence building."
 }

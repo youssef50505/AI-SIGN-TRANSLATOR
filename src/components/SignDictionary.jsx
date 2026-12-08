@@ -3,16 +3,20 @@ import { X, BookOpen, Hand, Handshake } from 'lucide-react';
 import { ONE_HAND_SIGNS, TWO_HAND_SIGNS } from '../utils/signLogic';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const fingerNames = ['👍', '☝️', '🖕', '💍', '🤙'];
+// Finger names in words: the five columns are thumb to little finger.
+const fingerNames = (language) => (language === 'ar'
+  ? ['إبهام', 'سبابة', 'وسطى', 'بنصر', 'خنصر']
+  : ['Thumb', 'Index', 'Middle', 'Ring', 'Pinky']);
 
-const renderFingers = (sig) => {
+const renderFingers = (sig, language) => {
+  const names = fingerNames(language);
   return sig.map((s, i) => (
     <span key={i} style={{ 
       opacity: s ? 1 : 0.2, 
       fontSize: '14px',
       filter: s ? 'none' : 'grayscale(1)' 
     }}>
-      {fingerNames[i]}
+      {names[i]}
     </span>
   ));
 };
@@ -84,10 +88,10 @@ const SignDictionary = ({ onClose, language }) => {
                   </div>
                   <div style={{ display: 'flex', gap: '2px' }}>
                     {tab === 'one' 
-                      ? renderFingers(data.sig) 
+                      ? renderFingers(data.sig, language) 
                       : <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <div style={{ display: 'flex', gap: '2px' }}>{renderFingers(data.sig[0])}</div>
-                          <div style={{ display: 'flex', gap: '2px' }}>{renderFingers(data.sig[1])}</div>
+                          <div style={{ display: 'flex', gap: '2px' }}>{renderFingers(data.sig[0], language)}</div>
+                          <div style={{ display: 'flex', gap: '2px' }}>{renderFingers(data.sig[1], language)}</div>
                         </div>
                     }
                   </div>

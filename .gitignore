@@ -18,3 +18,6 @@ Thumbs.db
 dist/
 out/
 dist_electron/
+
+# Fetched at build time by scripts/prepare-mediapipe.mjs
+public/mediapipe/

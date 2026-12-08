@@ -1,0 +1,7 @@
+.git
+.github
+node_modules
+dist
+dist_electron
+public/mediapipe
+docs

@@ -8,7 +8,7 @@ const SettingsModal = ({ onClose, onSave, t }) => {
 
   const handleSave = () => {
     if (!apiKey.trim()) {
-      setStatus('⚠️ Please enter an API key');
+      setStatus('Please enter an API key.');
       return;
     }
 

@@ -1,0 +1,59 @@
+/* Fonts are served from this repository, not from fonts.googleapis.com.
+   Only the latin, latin-ext and arabic subsets of Inter 400-800 and Cairo 400/600/700 are kept. */
+/* arabic */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/cairo-400-arabic.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/cairo-400-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/cairo-400-latin.woff2') format('woff2');
+}
+/* arabic */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/cairo-600-arabic.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/cairo-600-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/cairo-600-latin.woff2') format('woff2');
+}
+/* arabic */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/cairo-700-arabic.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/cairo-700-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Cairo'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/cairo-700-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/inter-400-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/inter-400-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/inter-500-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/inter-500-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/inter-600-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/inter-600-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/inter-700-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('./assets/fonts/inter-700-latin.woff2') format('woff2');
+}
+/* latin-ext */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/inter-800-latin-ext.woff2') format('woff2');
+}
+/* latin */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; font-display: swap; src: url('./assets/fonts/inter-800-latin.woff2') format('woff2');
+}

@@ -1,4 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+
+// Date.now() lives outside the component: the render path stays pure.
+const nowMs = () => Date.now();
 import './App.css';
 import CameraFeed from './components/CameraFeed';
 import TranslationBoard from './components/TranslationBoard';
@@ -29,7 +32,8 @@ function App() {
 
   const [showSettings, setShowSettings] = useState(false);
   const [showDictionary, setShowDictionary] = useState(false);
-  const [sentenceBuffer, setSentenceBuffer] = useState([]);
+  // Only the setter is read: the buffer lives inside the functional updates.
+  const [, setSentenceBuffer] = useState([]);
   const [generatedSentence, setGeneratedSentence] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   
@@ -95,7 +99,7 @@ function App() {
                 aiResult = { label: result.label, confidence: conf };
               }
             }
-          } catch (e) {
+          } catch {
             // Model empty or error
           }
           
@@ -152,10 +156,10 @@ function App() {
     setDetectedSign(word);
     setConfidence(Math.round(conf * 100));
     
-    const now = Date.now();
+    const now = nowMs();
     if (word !== detectedSign || (now - lastSpeechTimeRef.current > 3000)) {
       const newEntry = {
-        id: Date.now(),
+        id: now,
         word,
         type: type || 'ai_sign',
         time: new Date().toLocaleTimeString('en-US', { hour12: false })
