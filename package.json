@@ -2,6 +2,8 @@
   "name": "sign-language-app",
   "private": true,
   "version": "0.0.0",
+  "author": "Youssef Hassan",
+  "license": "MIT",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {

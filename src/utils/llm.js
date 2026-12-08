@@ -16,8 +16,8 @@ export const initGemini = (apiKey) => {
   }
 };
 
-const DEFAULT_API_KEY = "***REMOVED***";
-const savedKey = localStorage.getItem('geminiApiKey') || DEFAULT_API_KEY;
+const ENV_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
+const savedKey = localStorage.getItem('geminiApiKey') || ENV_API_KEY;
 
 if (savedKey) {
   initGemini(savedKey);
